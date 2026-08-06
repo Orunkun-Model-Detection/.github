@@ -1,21 +1,21 @@
 ---
 name: Feature request
-about: Proposer une amélioration ou une nouvelle fonctionnalité
+about: Propose an improvement or new feature
 title: "[FEATURE] "
 labels: enhancement
 assignees: ''
 ---
 
-## Contexte
-Pourquoi cette fonctionnalité est-elle nécessaire ? (lien vers la compétition, le problème, etc.)
+## Context
+Why is this feature needed? (competition link, problem, etc.)
 
 ## Description
-Décrivez la fonctionnalité souhaitée.
+Describe the desired feature.
 
-## Critères d'acceptation
+## Acceptance criteria
 - [ ] 
 - [ ] 
 - [ ] 
 
-## Impact attendu
-Quel gain attendu (score, vitesse, robustesse) ?
+## Expected impact
+What gain is expected (score, speed, robustness)?

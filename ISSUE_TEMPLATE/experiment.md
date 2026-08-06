@@ -1,30 +1,30 @@
 ---
 name: Experiment
-about: Suivre une expérience / tentative d'amélioration du score
+about: Track an experiment / score improvement attempt
 title: "[EXPERIMENT] "
 labels: experiment
 assignees: ''
 ---
 
-## Hypothèse
-Quelle hypothèse testons-nous ?
+## Hypothesis
+What hypothesis are we testing?
 
-## Approche
-Décrivez la méthode (architecture, préprocessing, augmentation, ensemble, etc.)
+## Approach
+Describe the method (architecture, preprocessing, augmentation, ensemble, etc.)
 
 ## Configuration
-- Modèle(s) :
-- Backbone :
-- Taille d'image / coupes :
-- Optimiseur / LR / scheduler :
-- Epochs / folds :
-- Seed :
+- Model(s):
+- Backbone:
+- Image size / slices:
+- Optimizer / LR / scheduler:
+- Epochs / folds:
+- Seed:
 
-## Résultats
-| Métrique | Baseline | Cette expérience |
+## Results
+| Metric | Baseline | This experiment |
 |---|---|---|
 | Macro-AUC (CV) | | |
 | Macro-AUC (LB) | | |
 
 ## Conclusion
-Le garde-t-on ? Pourquoi ?
+Do we keep it? Why?

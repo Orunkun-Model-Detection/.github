@@ -1,124 +1,119 @@
 # 🦴 Orunkun Model Detection
 
-> **Détection d'anomalies du genou par IRM — au service de la santé mondiale.**
+> **Knee abnormality detection from MRI — serving global health.**
 
-Nous sommes une équipe d'ingénierie ML qui développe un système **multimodal** de
-détection d'anomalies du genou à partir d'**IRM (DICOM)** et de **comptes-rendus
-radiologiques**, dans le cadre de la compétition **RSNA Knee Abnormality Detection 2026**
-(Kaggle). Nos modèles sont conçus en **Rust** pour garantir robustesse, performance et
-fiabilité en production.
+We are an ML engineering team building a **multimodal** system that detects knee
+abnormalities from **MRI (DICOM)** and **radiology reports**, for the **RSNA Knee
+Abnormality Detection 2026** competition (Kaggle). Our models are engineered in
+**Rust** to guarantee robustness, performance, and reliability in production.
 
 ---
 
-## 🌍 Pourquoi ce projet est important
+## 🌍 Why this project matters
 
-Les pathologies du genou comptent parmi les problèmes musculo-squelettiques les plus
-fréquents et les plus coûteux au monde. Pourtant, leur diagnostic repose sur des
-spécialistes en nombre insuffisant.
+Knee pathologies are among the most frequent and costly musculoskeletal problems in
+the world. Yet their diagnosis relies on specialists who are in short supply.
 
-### Le fardeau mondial des pathologies du genou
+### The global burden of knee pathologies
 
-| Indicateur | Chiffre | Source |
+| Indicator | Figure | Source |
 |---|---|---|
-| Personnes vivant avec une arthrose (toutes articulations) | **~528 millions** (+113 % depuis 1990) | OMS, *Osteoarthritis fact sheet*, 2023 (GBD 2019) |
-| Cas d'**arthrose du genou** (articulation la plus touchée) | **365 millions** | Long H et al., *Arthritis Rheumatol* 2022 (GBD 2019) |
-| Personnes > 55 ans parmi les atteints | **73 %** | OMS (GBD 2019) |
-| Femmes parmi les atteints | **60 %** | OMS (GBD 2019) |
-| Années vécues avec handicap (YLD) dues à l'arthrose | **~19 millions** | OMS, *Musculoskeletal health*, 2022 (GBD 2019) |
-| Incidence annuelle des lésions du **LCA** | **68,6 / 100 000** personnes-années | Sanders et al., *Am J Sports Med* 2016 |
-| Lésions des ménisques (population adulte) | **~12 %** | Duong et al., *JAMA* 2023 |
-| Lésions méniscales à l'IRM (50–90 ans) | **19 % à 56 %** selon âge/sexe | Englund et al., *N Engl J Med* 2008 |
+| People living with osteoarthritis (all joints) | **~528 million** (+113 % since 1990) | WHO, *Osteoarthritis fact sheet*, 2023 (GBD 2019) |
+| **Knee osteoarthritis** cases (most affected joint) | **365 million** | Long H et al., *Arthritis Rheumatol* 2022 (GBD 2019) |
+| People > 55 years among those affected | **73 %** | WHO (GBD 2019) |
+| Women among those affected | **60 %** | WHO (GBD 2019) |
+| Years lived with disability (YLD) due to osteoarthritis | **~19 million** | WHO, *Musculoskeletal health*, 2022 (GBD 2019) |
+| Annual incidence of **ACL** injuries | **68.6 / 100,000** person-years | Sanders et al., *Am J Sports Med* 2016 |
+| Meniscus injuries (adult population) | **~12 %** | Duong et al., *JAMA* 2023 |
+| Meniscal lesions on MRI (50–90 years) | **19 % to 56 %** by age/sex | Englund et al., *N Engl J Med* 2008 |
 
-### Le problème : pénurie de radiologues et erreurs de diagnostic
+### The problem: radiologist shortage and diagnostic errors
 
-- **Pénurie mondiale de radiologues**, particulièrement marquée aux États-Unis ;
-  elle retarde les diagnostics et aggrave l'épuisement professionnel face à des
-  charges de travail croissantes. *(Seah et al., Radiology 2025)*
-- **Arriérés (backlogs) d'interprétation** des examens d'imagerie constatés à
-  l'échelle mondiale. *(Omofoye et al., Clin Imaging 2024)*
-- Les **fractures manquées** sont l'erreur diagnostique la plus fréquente en imagerie
-  musculo-squelettique. *(Anderson et al., Clin Orthop Relat Res 2023)*
-- Les **pays à faible revenu** signalent les pénuries de radiologues les plus critiques.
+- **Global radiologist shortage**, particularly acute in the United States; it delays
+  diagnoses and worsens burnout amid growing workloads. *(Seah et al., Radiology 2025)*
+- **Interpretation backlogs** in imaging observed worldwide. *(Omofoye et al., Clin
+  Imaging 2024)*
+- **Missed fractures** are the most frequent diagnostic error in musculoskeletal
+  imaging. *(Anderson et al., Clin Orthop Relat Res 2023)*
+- **Low-income countries** report the most critical radiologist shortages.
   *(Riaz et al., BMJ Glob Health 2021)*
 
-### Pourquoi l'IRM ?
+### Why MRI?
 
-L'**IRM** est l'outil de dépistage **non invasif** le plus précis pour les lésions des
-ménisques et du LCA, avec ~**85 % de précision** globale — l'alternative préférée à
-l'arthroscopie diagnostique, qui comporte des risques chirurgicaux. *(Crawford et al.,
-Br Med Bull 2007)*
+**MRI** is the most accurate **non-invasive** screening tool for meniscal and ACL
+lesions, with ~**85 % overall accuracy** — the preferred alternative to diagnostic
+arthroscopy, which carries surgical risks. *(Crawford et al., Br Med Bull 2007)*
 
-> **Notre mission** : fournir un outil d'**aide au diagnostic** fiable qui assiste les
-> radiologues, réduit les diagnostics manqués et améliore l'accès aux soins — partout
-> dans le monde, y compris dans les régions où les spécialistes manquent.
+> **Our mission**: to provide a reliable **diagnostic aid** that assists radiologists,
+> reduces missed diagnoses, and improves access to care — worldwide, including in
+> regions where specialists are scarce.
 
 ---
 
-## 🎯 Le défi technique
+## 🎯 The technical challenge
 
-Détecter **12 anomalies cliniques** (binaires 0/1) à partir d'examens IRM du genou :
+Detect **12 clinical abnormalities** (binary 0/1) from knee MRI exams:
 
-| Catégorie | Anomalies |
+| Category | Abnormalities |
 |---|---|
 | Ligaments | ACL, MCL |
-| Ménisques | Medial Meniscus, Lateral Meniscus |
-| Arthrose | Medial OA, Lateral OA, PF OA |
-| Autres | Effusion, Synovitis, Baker's, Contusion, Fracture |
+| Menisci | Medial Meniscus, Lateral Meniscus |
+| Osteoarthritis | Medial OA, Lateral OA, PF OA |
+| Other | Effusion, Synovitis, Baker's, Contusion, Fracture |
 
-- **Modalités** : IRM DICOM (plans sagittal / coronal / axial) **+** texte des rapports radiologiques (12 langues)
-- **Métrique** : **macro-AUC ROC** sur les 12 cibles
-- **Données** : > 5 000 examens, 16 sites, 5 continents, ~570 Go
+- **Modalities**: MRI DICOM (sagittal / coronal / axial planes) **+** radiology report text (12 languages)
+- **Metric**: **macro-AUC ROC** over the 12 targets
+- **Data**: > 5,000 exams, 16 sites, 5 continents, ~570 GB
 
 ---
 
-## ⚙️ Notre approche technique
+## ⚙️ Our technical approach
 
-### Modèles en Rust pour une robustesse maximale
+### Models in Rust for maximum robustness
 
-Nous implémentons nos modèles en **Rust** pour des raisons fondamentales de fiabilité :
+We implement our models in **Rust** for fundamental reliability reasons:
 
-- **Sécurité mémoire** : le système de possession (ownership) de Rust élimine les
-  erreurs de mémoire (déréférencement nul, fuites, courses de données) à la compilation —
-  critique pour un outil médical.
-- **Performance** : exécution native sans garbage collector, idéale pour l'inférence
-  temps réel et les contraintes de la compétition (≤ 9 h sur Kaggle).
-- **Fiabilité** : zéro panique en production, gestion d'erreurs explicite (`Result`),
-  reproductibilité stricte.
-- **Déploiement** : binaires autonomes, faciles à intégrer dans des pipelines de
-  production et des environnements contraints.
+- **Memory safety**: Rust's ownership system eliminates memory errors (null
+  dereferences, leaks, data races) at compile time — critical for a medical tool.
+- **Performance**: native execution without a garbage collector, ideal for real-time
+  inference and the competition constraints (≤ 9 h on Kaggle).
+- **Reliability**: zero panics in production, explicit error handling (`Result`),
+  strict reproducibility.
+- **Deployment**: self-contained binaries, easy to integrate into production pipelines
+  and constrained environments.
 
-L'écosystème Python est utilisé pour la **recherche, l'EDA et l'orchestration**, tandis
-que les **modèles et l'inférence** sont implémentés en Rust (voir
+The Python ecosystem is used for **research, EDA, and orchestration**, while the
+**models and inference** are implemented in Rust (see
 [`rsna-knee-abnormality-detection/docs/rust.md`](https://github.com/Orunkun-Model-Detection/rsna-knee-abnormality-detection/blob/main/docs/rust.md)).
 
-### 🏗️ Architecture complète
+### 🏗️ Complete architecture
 
 ```mermaid
 flowchart TB
-    subgraph INPUT["📥 Données (Kaggle)"]
-        DICOM["IRM DICOM<br/>train_series/ · sagittal / coronal / axial"]
-        CSV["Métadonnées<br/>train.csv · train_series.csv"]
-        REPORTS["Rapports radiologiques<br/>texte multilingue (12 langues)"]
+    subgraph INPUT["📥 Data (Kaggle)"]
+        DICOM["MRI DICOM<br/>train_series/ · sagittal / coronal / axial"]
+        CSV["Metadata<br/>train.csv · train_series.csv"]
+        REPORTS["Radiology reports<br/>multilingual text (12 languages)"]
     end
 
-    subgraph PY["🐍 Couche Python — recherche & orchestration"]
-        EDA["EDA & visualisation<br/>rsna-notebooks"]
-        PRE["Préprocessing<br/>windowing · resize · normalize"]
-        DS["Dataset PyTorch<br/>volumes + rapports"]
-        ORCH["Orchestration<br/>configs · Makefile · soumission"]
+    subgraph PY["🐍 Python layer — research & orchestration"]
+        EDA["EDA & visualization<br/>rsna-notebooks"]
+        PRE["Preprocessing<br/>windowing · resize · normalize"]
+        DS["PyTorch Dataset<br/>volumes + reports"]
+        ORCH["Orchestration<br/>configs · Makefile · submission"]
     end
 
-    subgraph RS["🦀 Couche Rust — modèles & inférence"]
-        VISION["Backbone vision<br/>CNN 3D / ViT"]
-        TEXT["Encodeur texte<br/>tokenizers"]
-        FUSION["Fusion multimodale<br/>concat / cross-attention"]
-        HEAD["Tête de classification<br/>12 cibles"]
-        INF["Inférence<br/>ensemble · TTA · binaire autonome"]
+    subgraph RS["🦀 Rust layer — models & inference"]
+        VISION["Vision backbone<br/>3D CNN / ViT"]
+        TEXT["Text encoder<br/>tokenizers"]
+        FUSION["Multimodal fusion<br/>concat / cross-attention"]
+        HEAD["Classification head<br/>12 targets"]
+        INF["Inference<br/>ensemble · TTA · standalone binary"]
     end
 
-    subgraph OUT["📤 Sortie"]
-        SUB["submission.csv<br/>12 scores 0–1 par étude"]
-        EVAL["Évaluation<br/>macro-AUC ROC"]
+    subgraph OUT["📤 Output"]
+        SUB["submission.csv<br/>12 scores 0–1 per study"]
+        EVAL["Evaluation<br/>macro-AUC ROC"]
     end
 
     DICOM --> PRE
@@ -139,18 +134,18 @@ flowchart TB
 
 ---
 
-## 🗂️ Dépôts
+## 🗂️ Repositories
 
-| Dépôt | Rôle |
+| Repository | Role |
 |---|---|
-| [`rsna-knee-abnormality-detection`](https://github.com/Orunkun-Model-Detection/rsna-knee-abnormality-detection) | Pipeline principal (data → modèles Rust → entraînement → inférence) |
-| [`rsna-notebooks`](https://github.com/Orunkun-Model-Detection/rsna-notebooks) | Notebooks EDA et notebooks Kaggle de soumission |
-| [`rsna-docs`](https://github.com/Orunkun-Model-Detection/rsna-docs) | Documentation, notes et roadmap |
-| [`.github`](https://github.com/Orunkun-Model-Detection/.github) | Profil, templates et workflows partagés |
+| [`rsna-knee-abnormality-detection`](https://github.com/Orunkun-Model-Detection/rsna-knee-abnormality-detection) | Main pipeline (data → Rust models → training → inference) |
+| [`rsna-notebooks`](https://github.com/Orunkun-Model-Detection/rsna-notebooks) | EDA notebooks and Kaggle submission notebooks |
+| [`rsna-docs`](https://github.com/Orunkun-Model-Detection/rsna-docs) | Documentation, notes and roadmap |
+| [`.github`](https://github.com/Orunkun-Model-Detection/.github) | Profile, templates and shared workflows |
 
 ---
 
-## 🚀 Démarrage rapide
+## 🚀 Quick start
 
 ```bash
 git clone https://github.com/Orunkun-Model-Detection/rsna-knee-abnormality-detection.git
@@ -160,35 +155,45 @@ make setup
 
 ---
 
-## 📅 Chronologie
+## 📅 Timeline
 
-- **30 juillet 2026** — Début de la compétition
-- **15 octobre 2026** — Deadline d'inscription / merge
-- **22 octobre 2026** — Deadline de soumission finale
-- **5 novembre 2026** — Deadline des obligations des gagnants
+- **July 30, 2026** — Competition start
+- **October 15, 2026** — Entry / team merger deadline
+- **October 22, 2026** — Final submission deadline
+- **November 5, 2026** — Winners' requirements deadline
 
 ---
 
-## 👥 Équipe
+## 👥 Team
 
 - **Martial Fossouo** (`rustnew`) — Lead / ML Engineer
 
 ---
 
-## 📚 Références clés
+## 📚 Key references
 
-- OMS — *Osteoarthritis* : https://www.who.int/news-room/fact-sheets/detail/osteoarthritis
-- OMS — *Musculoskeletal health* : https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions
-- Long H et al., *Arthritis Rheumatol* 2022 — arthrose du genou (GBD 2019)
-- Sanders et al., *Am J Sports Med* 2016 — incidence LCA (PMID 26920430)
-- Duong et al., *JAMA* 2023 — lésions méniscales (PMID 37874571)
-- Englund et al., *N Engl J Med* 2008 — prévalence IRM ménisques (PMID 18784100)
-- Crawford et al., *Br Med Bull* 2007 — précision IRM (PMID 17785279)
-- Seah et al., *Radiology* 2025 — pénurie de radiologues (PMID 40728403)
-- Omofoye et al., *Clin Imaging* 2024 — arriérés d'interprétation (PMID 38070475)
-- Anderson et al., *Clin Orthop Relat Res* 2023 — fractures manquées (PMID 36083847)
-- Riaz et al., *BMJ Glob Health* 2021 — pénurie dans les pays à faible revenu
+- WHO — *Osteoarthritis*: https://www.who.int/news-room/fact-sheets/detail/osteoarthritis
+- WHO — *Musculoskeletal health*: https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions
+- Long H et al., *Arthritis Rheumatol* 2022 — knee osteoarthritis (GBD 2019)
+- Sanders et al., *Am J Sports Med* 2016 — ACL incidence (PMID 26920430)
+- Duong et al., *JAMA* 2023 — meniscus injuries (PMID 37874571)
+- Englund et al., *N Engl J Med* 2008 — MRI meniscus prevalence (PMID 18784100)
+- Crawford et al., *Br Med Bull* 2007 — MRI accuracy (PMID 17785279)
+- Seah et al., *Radiology* 2025 — radiologist shortage (PMID 40728403)
+- Omofoye et al., *Clin Imaging* 2024 — interpretation backlogs (PMID 38070475)
+- Anderson et al., *Clin Orthop Relat Res* 2023 — missed fractures (PMID 36083847)
+- Riaz et al., *BMJ Glob Health* 2021 — shortage in low-income countries
 
 ---
 
-*Organisation privée — ne pas partager les solutions.*
+## 📄 License
+
+This project is licensed under the
+[Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC 4.0)](LICENSE),
+in line with the competition's winners' license requirement and the non-commercial
+nature of this medical research project. The competition data is governed by the
+[MIRA license](http://rsna.org/mira-license).
+
+---
+
+*Private organization — do not share solutions.*

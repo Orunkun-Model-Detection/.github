@@ -1,37 +1,37 @@
 ---
 name: Config
-about: Template de configuration pour les pull requests
+about: Pull request configuration template
 title: ""
 labels: ""
 assignees: ""
 ---
 
-## Résumé
-Décrivez brièvement les changements.
+## Summary
+Briefly describe the changes.
 
-## Type de changement
+## Type of change
 - [ ] Bug fix
-- [ ] Nouvelle fonctionnalité
-- [ ] Amélioration de performance
-- [ ] Refactor / nettoyage
+- [ ] New feature
+- [ ] Performance improvement
+- [ ] Refactor / cleanup
 - [ ] Documentation
-- [ ] Configuration / expérience
+- [ ] Configuration / experiment
 
-## Impact sur le score
-- CV avant : 
-- CV après : 
-- LB avant : 
-- LB après : 
+## Score impact
+- CV before: 
+- CV after: 
+- LB before: 
+- LB after: 
 
-## Tests effectués
-- [ ] Tests unitaires passent
-- [ ] Lint / format passent
-- [ ] Entraînement de validation OK
+## Tests performed
+- [ ] Unit tests pass
+- [ ] Lint / format pass
+- [ ] Validation training OK
 
 ## Checklist
-- [ ] Code commenté / documenté
-- [ ] Pas de secrets / données sensibles commités
-- [ ] `.gitignore` respecté (pas de checkpoints / données)
+- [ ] Code commented / documented
+- [ ] No secrets / sensitive data committed
+- [ ] `.gitignore` respected (no checkpoints / data)
 
-## Liens
-- Issue(s) liée(s) : #
+## Links
+- Related issue(s): #

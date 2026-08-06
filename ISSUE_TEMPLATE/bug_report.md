@@ -1,33 +1,33 @@
 ---
 name: Bug report
-about: Signaler un bug dans le pipeline
+about: Report a bug in the pipeline
 title: "[BUG] "
 labels: bug
 assignees: ''
 ---
 
 ## Description
-Décrivez clairement le bug.
+Clearly describe the bug.
 
 ## Reproduction
-Étapes pour reproduire :
+Steps to reproduce:
 1. 
 2. 
 3. 
 
-## Comportement attendu
-Ce qui devrait se passer.
+## Expected behavior
+What should happen.
 
-## Comportement observé
-Ce qui se passe réellement.
+## Actual behavior
+What actually happens.
 
-## Environnement
-- OS :
-- Python :
-- GPU :
-- Version du code (commit) :
+## Environment
+- OS:
+- Python:
+- GPU:
+- Code version (commit):
 
-## Logs / captures
+## Logs / screenshots
 ```bash
-# collez les logs ici
+# paste your logs here
 ```
