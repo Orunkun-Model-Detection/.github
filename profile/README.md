@@ -91,6 +91,52 @@ L'écosystème Python est utilisé pour la **recherche, l'EDA et l'orchestration
 que les **modèles et l'inférence** sont implémentés en Rust (voir
 [`rsna-knee-abnormality-detection/docs/rust.md`](https://github.com/Orunkun-Model-Detection/rsna-knee-abnormality-detection/blob/main/docs/rust.md)).
 
+### 🏗️ Architecture complète
+
+```mermaid
+flowchart TB
+    subgraph INPUT["📥 Données (Kaggle)"]
+        DICOM["IRM DICOM<br/>train_series/ · sagittal / coronal / axial"]
+        CSV["Métadonnées<br/>train.csv · train_series.csv"]
+        REPORTS["Rapports radiologiques<br/>texte multilingue (12 langues)"]
+    end
+
+    subgraph PY["🐍 Couche Python — recherche & orchestration"]
+        EDA["EDA & visualisation<br/>rsna-notebooks"]
+        PRE["Préprocessing<br/>windowing · resize · normalize"]
+        DS["Dataset PyTorch<br/>volumes + rapports"]
+        ORCH["Orchestration<br/>configs · Makefile · soumission"]
+    end
+
+    subgraph RS["🦀 Couche Rust — modèles & inférence"]
+        VISION["Backbone vision<br/>CNN 3D / ViT"]
+        TEXT["Encodeur texte<br/>tokenizers"]
+        FUSION["Fusion multimodale<br/>concat / cross-attention"]
+        HEAD["Tête de classification<br/>12 cibles"]
+        INF["Inférence<br/>ensemble · TTA · binaire autonome"]
+    end
+
+    subgraph OUT["📤 Sortie"]
+        SUB["submission.csv<br/>12 scores 0–1 par étude"]
+        EVAL["Évaluation<br/>macro-AUC ROC"]
+    end
+
+    DICOM --> PRE
+    CSV --> PRE
+    REPORTS --> DS
+    PRE --> DS
+    DS --> VISION
+    REPORTS --> TEXT
+    VISION --> FUSION
+    TEXT --> FUSION
+    FUSION --> HEAD
+    HEAD --> INF
+    INF --> SUB
+    SUB --> EVAL
+    EDA -.-> PRE
+    ORCH -.-> INF
+```
+
 ---
 
 ## 🗂️ Dépôts
