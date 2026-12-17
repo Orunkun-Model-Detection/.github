@@ -1,37 +1,18 @@
----
-name: Config
-about: Pull request configuration template
-title: ""
-labels: ""
-assignees: ""
----
+## Problem and resulting behavior
+Describe the user problem and the observable result.
 
-## Summary
-Briefly describe the changes.
+## Validation
+List commands actually executed and their results. State concrete blockers for checks not run.
 
-## Type of change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Performance improvement
-- [ ] Refactor / cleanup
-- [ ] Documentation
-- [ ] Configuration / experiment
+## Impact
+For model or performance changes, provide the baseline, comparison workload, measured results and limitations. For funding claims, distinguish net funds, actual transfers, estimates and simulated payments.
 
-## Score impact
-- CV before: 
-- CV after: 
-- LB before: 
-- LB after: 
+## Review checklist
+- [ ] Changes follow the PetFinder objectives and selected technical stack.
+- [ ] Documentation, comments and user-facing text are in English.
+- [ ] Implemented, proposed and verified behavior are described accurately.
+- [ ] Relevant formatting, lint, tests and build checks have been run.
+- [ ] No credentials, private data or large model artifacts are included.
 
-## Tests performed
-- [ ] Unit tests pass
-- [ ] Lint / format pass
-- [ ] Validation training OK
-
-## Checklist
-- [ ] Code commented / documented
-- [ ] No secrets / sensitive data committed
-- [ ] `.gitignore` respected (no checkpoints / data)
-
-## Links
-- Related issue(s): #
+## Related work
+Link the relevant issue or experiment, if applicable.

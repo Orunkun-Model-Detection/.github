@@ -1,21 +1,22 @@
 ---
 name: Feature request
-about: Propose an improvement or new feature
+about: Propose a focused PetFinder improvement
 title: "[FEATURE] "
 labels: enhancement
 assignees: ''
 ---
 
-## Context
-Why is this feature needed? (competition link, problem, etc.)
+## User need
+Who benefits, and what problem does this address?
 
-## Description
-Describe the desired feature.
+## Proposed behavior
+Describe the interaction and any model or data dependency.
 
 ## Acceptance criteria
-- [ ] 
-- [ ] 
-- [ ] 
+List observable outcomes and how they will be checked.
 
-## Expected impact
-What gain is expected (score, speed, robustness)?
+## Funding and operating impact
+Explain the expected effect on engagement, net funds, accessibility or operating costs. Label assumptions and estimates.
+
+## Scope
+Identify what this change delivers and what remains for later.

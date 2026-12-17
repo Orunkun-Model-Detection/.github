@@ -1,33 +1,26 @@
 ---
 name: Bug report
-about: Report a bug in the pipeline
+about: Report a reproducible PetFinder defect
 title: "[BUG] "
 labels: bug
 assignees: ''
 ---
 
-## Description
-Clearly describe the bug.
+## Problem
+Describe the observed behavior and its effect on the user or experiment.
 
 ## Reproduction
-Steps to reproduce:
-1. 
-2. 
-3. 
-
-## Expected behavior
-What should happen.
-
-## Actual behavior
-What actually happens.
+Provide commands or steps, input and expected output.
 
 ## Environment
-- OS:
-- Python:
-- GPU:
-- Code version (commit):
+- Commit:
+- Rust / toolchain:
+- Browser and WebGPU or WASM mode, if relevant:
+- PostgreSQL version, if relevant:
+- Operating system:
 
-## Logs / screenshots
-```bash
-# paste your logs here
-```
+## Evidence
+Include relevant logs, response status or screenshots. Redact credentials and private data.
+
+## Expected result
+What should happen?

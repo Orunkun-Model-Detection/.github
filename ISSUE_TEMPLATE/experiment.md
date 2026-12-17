@@ -1,30 +1,32 @@
 ---
 name: Experiment
-about: Track an experiment / score improvement attempt
+about: Evaluate a PetFinder model, interaction or operating cost
 title: "[EXPERIMENT] "
 labels: experiment
 assignees: ''
 ---
 
 ## Hypothesis
-What hypothesis are we testing?
+What user decision, funding outcome or technical constraint are we testing?
 
-## Approach
-Describe the method (architecture, preprocessing, augmentation, ensemble, etc.)
-
-## Configuration
-- Model(s):
-- Backbone:
-- Image size / slices:
-- Optimizer / LR / scheduler:
-- Epochs / folds:
-- Seed:
+## Data and protocol
+- Source, version and usage rights:
+- Baseline:
+- Train / validation / test separation:
+- Model or method:
+- Seed, dependencies and reproduction command:
+- Primary metric and uncertainty:
 
 ## Results
-| Metric | Baseline | This experiment |
-|---|---|---|
-| Macro-AUC (CV) | | |
-| Macro-AUC (LB) | | |
+| Measure | Baseline | Candidate | Evidence |
+|---|---|---|---|
+| Model quality | | | |
+| Net funds / user, if measured | | | |
+| Warm inference p95 / device | | | |
+| Cost per 1,000 active users | | | |
 
-## Conclusion
-Do we keep it? Why?
+## Limitations
+Separate observed results, estimates and simulations. Explain whether a proxy metric actually measures fundraising.
+
+## Decision
+Keep, revise or reject the approach, with reasons.
